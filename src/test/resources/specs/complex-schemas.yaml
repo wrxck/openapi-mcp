@@ -1,0 +1,152 @@
+openapi: "3.0.3"
+info:
+  title: Complex Schema API
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /allof-example:
+    post:
+      operationId: allOfExample
+      summary: AllOf composition test
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required:
+                    - id
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                - type: object
+                  required:
+                    - email
+                  properties:
+                    email:
+                      type: string
+                      format: email
+                    role:
+                      type: string
+      responses:
+        "200":
+          description: OK
+  /oneof-example:
+    post:
+      operationId: oneOfExample
+      summary: OneOf composition test
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  properties:
+                    cardNumber:
+                      type: string
+                    expiry:
+                      type: string
+                - type: object
+                  properties:
+                    bankAccount:
+                      type: string
+                    routingNumber:
+                      type: string
+      responses:
+        "200":
+          description: OK
+  /nested-objects:
+    post:
+      operationId: nestedObjects
+      summary: Deeply nested objects
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - user
+              properties:
+                user:
+                  type: object
+                  required:
+                    - name
+                  properties:
+                    name:
+                      type: string
+                    address:
+                      type: object
+                      properties:
+                        street:
+                          type: string
+                        city:
+                          type: string
+                        zip:
+                          type: string
+                          pattern: "^[0-9]{5}$"
+      responses:
+        "200":
+          description: OK
+  /enum-formats:
+    get:
+      operationId: enumFormats
+      summary: Various enum and format types
+      parameters:
+        - name: color
+          in: query
+          schema:
+            type: string
+            enum:
+              - red
+              - green
+              - blue
+        - name: count
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 1000
+        - name: ratio
+          in: query
+          schema:
+            type: number
+            format: double
+        - name: active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: OK
+  /array-items:
+    post:
+      operationId: arrayItems
+      summary: Array with typed items
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tags:
+                  type: array
+                  items:
+                    type: string
+                  minItems: 1
+                  maxItems: 10
+                scores:
+                  type: array
+                  items:
+                    type: integer
+                    minimum: 0
+                    maximum: 100
+      responses:
+        "200":
+          description: OK

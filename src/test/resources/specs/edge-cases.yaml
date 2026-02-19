@@ -1,0 +1,139 @@
+openapi: "3.0.3"
+info:
+  title: Edge Cases API
+  version: "1.0.0"
+servers:
+  - url: https://edge.example.com
+paths:
+  /no-operation-id:
+    get:
+      summary: Endpoint without operationId
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: POST without operationId
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: string
+      responses:
+        "200":
+          description: OK
+  /no-operation-id:
+    get:
+      summary: Duplicate path (should deduplicate)
+      responses:
+        "200":
+          description: OK
+  /deeply/nested/{orgId}/teams/{teamId}/members/{memberId}:
+    get:
+      operationId: getTeamMember
+      summary: Deep path params
+      parameters:
+        - name: orgId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: teamId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: memberId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /mixed-params:
+    get:
+      operationId: mixedParams
+      summary: Mixed param types
+      parameters:
+        - name: X-Request-Id
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: filter
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /form-upload:
+    post:
+      operationId: formUpload
+      summary: Form body
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - filename
+              properties:
+                filename:
+                  type: string
+                description:
+                  type: string
+      responses:
+        "200":
+          description: OK
+  /non-object-body:
+    post:
+      operationId: nonObjectBody
+      summary: Non-object request body
+      requestBody:
+        required: true
+        description: A raw string payload
+        content:
+          application/json:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: OK
+  /special-chars/{id}:
+    get:
+      operationId: "get.special-chars"
+      summary: Special chars in operationId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /patch-endpoint:
+    patch:
+      operationId: patchResource
+      summary: PATCH method test
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                field:
+                  type: string
+      responses:
+        "200":
+          description: OK

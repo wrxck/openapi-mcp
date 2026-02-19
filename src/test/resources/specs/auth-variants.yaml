@@ -1,0 +1,57 @@
+openapi: "3.0.3"
+info:
+  title: Auth Variants API
+  version: "1.0.0"
+servers:
+  - url: https://auth-api.example.com
+security:
+  - bearerAuth: []
+paths:
+  /me:
+    get:
+      operationId: getMe
+      summary: Get current user
+      tags:
+        - users
+      responses:
+        "200":
+          description: Current user profile
+  /admin/users:
+    get:
+      operationId: listUsers
+      summary: List all users (admin)
+      tags:
+        - admin
+      security:
+        - apiKeyAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+      responses:
+        "200":
+          description: User list
+  /public/health:
+    get:
+      operationId: healthCheck
+      summary: Health check
+      tags:
+        - public
+      security: []
+      responses:
+        "200":
+          description: OK
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+    basicAuth:
+      type: http
+      scheme: basic
