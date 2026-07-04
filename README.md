@@ -77,6 +77,13 @@ java -jar openapi-mcp.jar --spec https://api.example.com/openapi.json \
 java -jar openapi-mcp.jar --spec spec.yaml \
     --auth-type api-key-header --auth-header-name X-API-Key --auth-token 'my-key'
 
+# Xquik X/Twitter automation example with API-key header auth
+java -jar openapi-mcp.jar --spec examples/xquik-openapi.yaml \
+    --auth-type api-key-header \
+    --auth-header-name x-api-key \
+    --auth-token '${XQUIK_API_KEY}' \
+    --include-desc-regex "trend|tweet|search"
+
 # Rate limiting and timeouts
 java -jar openapi-mcp.jar --spec spec.yaml \
     --max-requests-per-minute 30 --request-timeout 15

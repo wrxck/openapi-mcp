@@ -1,0 +1,56 @@
+openapi: "3.0.3"
+info:
+  title: Xquik API - X/Twitter Automation Subset
+  version: "1.0.0"
+  description: >
+    Focused Xquik API example for agents that need X/Twitter trend discovery
+    and tweet search through an OpenAPI-to-MCP server.
+servers:
+  - url: https://xquik.com
+security:
+  - xquikApiKey: []
+paths:
+  /api/v1/trends:
+    get:
+      operationId: listTrends
+      summary: List trends
+      tags:
+        - trends
+      parameters:
+        - name: location
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current trend data
+  /api/v1/x/tweets/search:
+    get:
+      operationId: searchTweets
+      summary: Search tweets
+      tags:
+        - tweets
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: Tweet search results
+components:
+  securitySchemes:
+    xquikApiKey:
+      type: apiKey
+      in: header
+      name: x-api-key
